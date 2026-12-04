@@ -1,0 +1,123 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Palco do vídeo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--l:#ff7a1a;--p:#141414}
+body{width:1920px;height:1080px;overflow:hidden;background:#fff;color:var(--p);font-family:"Noto Sans",system-ui,sans-serif;position:relative}
+.cena{position:absolute;inset:0;overflow:hidden;background:#fff;visibility:hidden}
+.cena.laranja{background:var(--l)}.cena.preta{background:var(--p);color:#fff}
+h1{font-size:116px;line-height:1.06;letter-spacing:-.035em;font-weight:800}
+h2,p{text-wrap:balance}
+h2{font-size:76px;line-height:1.1;letter-spacing:-.03em;font-weight:800}
+p{font-size:38px;line-height:1.4;color:#4a4a4a}.laranja p{color:var(--p)}.preta p{color:#cfcfcf}
+.abs{position:absolute}.o{color:var(--l)}
+.luz{position:absolute;width:1100px;height:1100px;border-radius:50%;background:#fff1e6;left:840px;top:-10px}
+.fone{position:absolute;left:1178px;top:60px;width:444px;height:960px;border-radius:62px;background:var(--p);padding:12px;box-shadow:0 50px 100px #14141433,0 12px 30px #14141422}
+.tela{position:relative;width:420px;height:936px;border-radius:50px;overflow:hidden;background:#fff}.tela img{position:absolute;inset:0;width:100%;height:auto}
+.tela .barra{height:27px}.tela img{top:13px}
+.janela{position:absolute;left:900px;top:80px;width:900px;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 50px 100px #14141433,0 12px 30px #14141422}
+.janela .topo{height:44px;background:var(--p);display:flex;gap:10px;align-items:center;padding-left:20px}.topo i{width:13px;height:13px;border-radius:50%;background:#555}.topo i:first-child{background:var(--l)}
+.janela .vista{position:relative;width:900px;height:876px;overflow:hidden}.vista img{position:absolute;left:0;top:0;width:900px}
+.dedo{position:absolute;width:74px;height:74px;margin:-37px;border-radius:50%;background:#14141466;border:3px solid #fff;opacity:0}
+.anel{position:absolute;width:74px;height:74px;margin:-37px;border-radius:50%;border:5px solid var(--l);opacity:0}
+.fala{position:absolute;left:130px;width:880px}.fala h2{margin-bottom:26px}
+.selo{display:inline-block;background:var(--p);color:#fff;border-radius:40px;padding:12px 28px;font-size:27px;font-weight:700}
+.relogio{font-size:168px;font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}.relogio small{font-size:64px;letter-spacing:-.02em;margin-left:14px}
+.trilho{height:18px;background:#ececec;border-radius:9px;overflow:hidden}.trilho div{height:100%;background:var(--l);border-radius:9px}
+.palavra{position:absolute;width:350px;height:104px;border-radius:22px;background:#262626;display:flex;align-items:center;font-size:38px;font-weight:700;padding-left:30px}.palavra b{color:#8a8a8a;font-size:26px;width:52px;font-weight:500}
+.cartao{position:absolute;top:430px;width:530px;height:440px;border-radius:40px;background:#f6f6f6;padding:46px}.cartao svg{width:88px;height:88px;margin-bottom:34px}.cartao h3{font-size:44px;line-height:1.16;letter-spacing:-.02em;margin-bottom:18px}.cartao p{font-size:31px;line-height:1.38}
+.coluna{position:absolute;top:320px;width:800px;height:480px;border-radius:40px;padding:50px 56px}.coluna h3{font-size:48px;margin-bottom:26px}.coluna li{list-style:none;font-size:34px;line-height:1.35;margin-top:20px;padding-left:40px;position:relative}.coluna li:before{content:"";position:absolute;left:0;top:15px;width:16px;height:16px;border-radius:50%;background:currentColor}
+.faixa{position:absolute;top:-20px;height:1120px;width:2300px;transform:translateX(-3000px) skewX(-8deg)}
+#bola{position:absolute;left:960px;top:1080px;width:2px;height:2px;border-radius:50%}
+#andamento{position:absolute;left:0;bottom:0;height:8px;background:var(--l);z-index:9}
+</style>
+<body>
+<section class="cena preta" id="c0"><h1 class="abs" data-a=".15" data-s="7.6" style="left:130px;top:110px">Guarde estas <span class="o">12 palavras</span>.</h1><div id="palavras"></div><p class="abs" data-a="5.1" style="left:130px;top:860px;font-size:48px;color:#fff">Perdeu o papel? Perdeu o dinheiro.</p></section>
+<section class="cena" id="c1"><div class="abs" style="left:130px;top:250px;width:980px"><h1 data-a=".2">Um cliente de<br>55 anos para<br>bem aqui.</h1><p data-a="1.5" style="margin-top:44px;font-size:46px;max-width:1500px"><b style="color:var(--p)">O desafio:</b> levar essa pessoa do Pix à cota digital em menos de 60 segundos, sem carteira e sem palavras secretas.</p></div><div class="abs" data-a=".5" style="left:0;top:0"><div class="fone" style="left:1290px;transform:rotate(5deg)"><div class="tela" style="padding:56px 30px"><h3 style="font-size:40px;line-height:1.15">Digite suas 12 palavras</h3><div id="campos"></div></div></div></div></section>
+<section class="cena laranja" id="c2"><h1 class="abs" data-a=".5" style="left:0;width:1920px;text-align:center;top:170px;font-size:150px">E se fosse só um Pix?</h1><p class="abs" data-a="1.9" style="left:0;width:1920px;text-align:center;top:370px;font-size:50px">Horizonte. Entre, pague e receba sua cota.</p><div id="sol" class="abs" style="left:660px;width:600px;height:600px;border-radius:50%;background:#fff"></div><div id="chao" class="abs" style="left:0;top:960px;width:1920px;height:120px;background:var(--l);border-top:14px solid var(--p)"></div></section>
+<section class="cena" id="c3"><div class="luz"></div><div class="abs" style="left:130px;top:110px;width:860px"><div class="relogio" id="relogio">0,0<small>s</small></div><div class="trilho" style="margin-top:26px"><div id="cheio"></div></div><div style="display:flex;justify-content:space-between;font-size:26px;color:#666;margin-top:10px"><span>primeiro toque</span><span>limite: 60 s</span></div></div></section>
+<section class="cena laranja" id="c4"><div class="abs" style="left:130px;top:150px;width:1660px"><p data-a=".1" style="font-size:46px;font-weight:700">Do primeiro toque ao recibo</p><div data-a=".2" id="placar" style="font-size:330px;font-weight:800;letter-spacing:-.06em;line-height:1.1"></div><div data-a=".4" style="height:40px;border-radius:20px;background:#ffffff66;margin-top:20px;overflow:hidden"><div id="cheio2" style="height:100%;background:var(--p);border-radius:20px"></div></div><div data-a=".4" style="display:flex;justify-content:space-between;font-size:32px;font-weight:700;margin-top:14px"><span>0</span><span>60 segundos</span></div><p data-a="1.4" style="margin-top:46px;font-size:40px">Gravado sem cortes, com toques automáticos. Sobra tempo para ler com calma.</p></div></section>
+<section class="cena" id="c5"><div class="luz"></div></section>
+<section class="cena" id="c6"><div class="luz"></div></section>
+<section class="cena" id="c7"><div class="luz"></div></section>
+<section class="cena" id="c8"><h1 class="abs" data-a=".2" style="left:130px;top:150px;width:1660px">Por que isso importa</h1><p class="abs" data-a=".5" style="left:130px;top:300px;font-size:42px">O investimento digital só cresce se a pessoa comum conseguir usar.</p>
+<div class="cartao" data-a="1.2" style="left:130px"><svg viewBox="0 0 64 64" fill="none" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="20" r="12"/><path d="M8 58a24 24 0 0 1 48 0"/></svg><h3>Inclui quem<br>ficava de fora</h3><p>Quem já faz um Pix já sabe usar. Nada para instalar ou decorar.</p></div>
+<div class="cartao" data-a="2.6" style="left:695px"><svg viewBox="0 0 64 64" fill="none" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l24 9v17c0 15-10 24-24 28C18 55 8 46 8 31V14z"/><path d="M22 32l8 8 14-16"/></svg><h3>Protege<br>a pessoa</h3><p>Ela lê o que autoriza. Perder o celular não é perder as cotas.</p></div>
+<div class="cartao" data-a="4" style="left:1260px"><svg viewBox="0 0 64 64" fill="none" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="20"/><path d="M43 43l15 15"/></svg><h3>Dá para<br>conferir</h3><p>Cada cota emitida aparece em um registro público, com o valor no cofre de teste.</p></div></section>
+<section class="cena" id="c9"><h1 class="abs" data-a=".2" style="left:130px;top:130px;font-size:100px">O que é real e o que é simulado</h1>
+<div class="coluna" data-a=".7" style="left:130px;background:var(--l)"><h3>Real</h3><ul><li>Contratos publicados e verificados em rede de teste</li><li>Assinatura, recuperação e resgate</li><li>Testes que qualquer pessoa pode rodar</li></ul></div>
+<div class="coluna" data-a="1.7" style="left:990px;background:#f1f1f1"><h3>Simulado</h3><ul><li>O Pix, o banco, o cadastro e os reais</li><li>Neste vídeo: leitor de biometria virtual e toques automáticos</li></ul></div>
+<p class="abs" data-a="3.4" style="left:130px;top:860px;width:1660px;font-size:40px"><b style="color:var(--p)">Próximo passo:</b> um provedor Pix e uma custódia de verdade no lugar dos simulados.</p></section>
+<section class="cena laranja" id="c10"><svg class="abs" data-a=".3" viewBox="0 0 64 64" style="left:130px;top:170px;width:170px"><rect width="64" height="64" rx="18" fill="#fff"/><path d="M12 42h40M20 42a12 12 0 0 1 24 0" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/></svg><h1 class="abs" data-a=".6" style="left:130px;top:400px;font-size:140px;width:1660px">Investir pode ser<br>simples como um Pix.</h1><p class="abs" data-a="1.8" style="left:130px;top:770px;font-size:46px"><b>Horizonte</b><br>Desafio 8 · Hacklab Glina 2026 · Cenário fictício</p></section>
+<div id="bola"></div><div class="faixa" id="f1" style="background:var(--p)"></div><div class="faixa" id="f2" style="background:var(--l)"></div><div id="andamento"></div>
+<script src="quadros/cenas.js"></script>
+<script>
+const $ = s => document.querySelector(s), lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const sai = x => 1 - (1 - lim(x)) ** 4, meio = x => { x = lim(x); return x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2 }, mola = x => { x = lim(x); return 1 - Math.exp(-6 * x) * Math.cos(9 * x) * (1 - x) }
+const M = (c, n) => CENAS[c].marcas.find(m => m.n === n).t
+// Todos os cortes caem em múltiplos de 2 s, que é um compasso da trilha.
+const inicio = [0, 8, 14, 20, 42, 48, 66, 82, 96, 106, 116], DUR = 124
+const corte = { 14: 'bola', 20: 'faixa', 48: 'faixa', 66: 'faixa', 82: 'faixa', 96: 'faixa', 116: 'bola' }
+const J0 = M('jornada', 'inicio'), J1 = M('jornada', 'recibo'), JORNADA = J1 - J0
+const pg = M('resgate', 'pago'), es = M('celular', 'espera'), pr = M('celular', 'pronto'), rd = M('provas', 'rodando'), tb = M('provas', 'tabela')
+// pedaços: [origem inicial, origem final, duração na tela]
+const T = {
+  3: { c: 'jornada', p: [[0, CENAS.jornada.dur, CENAS.jornada.dur]], z: [[0, 1, .5, .5], [J0 + .3, 1.06, .5, .2], [J1 + .2, 1.06, .5, .2], [J1 + .9, 1.2, .5, .2], [J1 + 3, 1.2, .5, .2], [J1 + 4, 1.08, .5, .6]],
+    f: [[0, J0 + .1, 'Sem cortes.<br>O relógio começa no primeiro toque.', 'Aplicativo real, em rede de teste pública.'], [J0 + .3, M('jornada', 'pix') - .1, 'Biometria no lugar da senha.', 'A conta nasce por trás, enquanto a pessoa escolhe o valor.'], [M('jornada', 'pix'), J1 - .1, 'Um Pix, como qualquer outro.', 'Aqui ele é simulado. Nenhum dinheiro é real.'], [J1, J1 + 3.4, '10 cotas. Recibo na mão.', 'Esta tela só aparece depois que o registro público confirma a entrega.'], [J1 + 3.6, 22, 'Tudo no recibo.', 'Quanto pagou, quantas cotas recebeu e onde conferir.']] },
+  5: { c: 'resgate', p: [[.8, 9, 8.2], [11.8, 21.6, 9.8]], z: [[0, 1, .5, .3], [3.6, 1, .5, .3], [4.6, 1.3, .5, .2], [8.4, 1.3, .5, .2], [9.2, 1, .5, .3], [8.2 + pg - 11.8 + .2, 1, .5, .2], [8.2 + pg - 11.8 + 1.2, 1.25, .5, .2]],
+    f: [[0, 3.3, 'A tecnologia some.<br>A decisão, não.', 'Para resgatar, a pessoa lê uma frase e autoriza.'], [3.5, 8.2 + pg - 11.8 - .2, 'Quem escreve a frase é o contrato.', 'Ela faz parte da assinatura. Se a tela mostrar outra coisa, a autorização não vale.'], [8.2 + pg - 11.8, 18, 'Cinco conferências antes de pagar.', 'Repetir o pedido não paga duas vezes.']] },
+  6: { c: 'celular', p: [[es - 10.3, es, 10.3], [es, pr, 2.2], [pr, pr + 3.5, 3.5]], z: [[0, 1, .5, .3], [3.2, 1, .5, .3], [4.2, 1.2, .5, .25], [12.4, 1.2, .5, .25], [13.2, 1.25, .5, .15]], selo: [10.3, 12.5, 'Espera acelerada'],
+    f: [[0, 4, 'E se perder o celular?', 'Nada de papel guardado na gaveta.'], [4.2, 8.6, 'Duas de três pessoas de confiança confirmam.', 'Neste teste, você toca no lugar delas.'], [8.8, 12.5, 'Há uma espera de segurança.', 'O dono pode cancelar uma troca que não pediu.'], [12.6, 16, 'As cotas continuam com ela.', 'O celular antigo não autoriza mais nada.']] },
+  7: { c: 'provas', p: [[rd - 2.3, rd, 2.3], [rd, tb, 3], [tb, tb + 7.6, 8.7]], z: [[0, 1, .5, .3], [7, 1, .5, .3], [8.2, 1.1, .75, .35]], selo: [2.3, 5.3, 'Espera acelerada'],
+    f: [[0, 5.2, 'O mesmo Pix nunca vira duas cotas.', 'Aviso repetido, aviso falso, cinco avisos juntos, rede fora do ar.'], [5.4, 14, '<span class="o" style="font-size:210px;line-height:1">10/10</span><br>Nenhuma<br>cota a mais.', 'Quem lembra do pagamento é o contrato. Qualquer pessoa pode rodar este teste.']] },
+}
+const eventos = []
+for (const [k, d] of Object.entries(T)) {
+  const s = $('#c' + k), provas = d.c === 'provas', C = CENAS[d.c]
+  s.insertAdjacentHTML('beforeend', (provas ? '<div class="janela cam"><div class="topo"><i></i><i></i><i></i></div><div class="vista"><img></div></div>' : '<div class="fone cam"><div class="tela"><img></div></div>') + d.f.map(([, , a, b]) => `<div class="fala" style="top:${k == 3 ? 500 : 330}px;${provas ? 'width:700px' : ''}"><h2 ${provas ? 'style="font-size:68px"' : ''}>${a}</h2><p>${b}</p></div>`).join('') + (d.selo ? `<div class="abs selo" style="left:130px;top:200px">${d.selo[2]}</div>` : ''))
+  const alvo = s.querySelector(provas ? '.vista' : '.tela'); alvo.insertAdjacentHTML('beforeend', '<div class="anel"></div><div class="dedo"></div>')
+  let ac = 0; d.toques = []
+  for (const [a, b, dur] of d.p) { for (const m of C.marcas) if (m.toque && m.t >= a && m.t < b) { const t = ac + (m.t - a) * dur / (b - a); d.toques.push({ t, x: m.x, y: m.y }); eventos.push({ t: inicio[k] + t + .13, som: 'toque' }) } ac += dur }
+}
+const chega = (cena, x) => { let ac = 0; for (const [a, b, dur] of T[cena].p) { if (x >= a && x <= b) return inicio[cena] + ac + (x - a) * dur / (b - a); ac += dur } }
+eventos.push({ t: chega(3, J1), som: 'sucesso' }, { t: chega(5, pg), som: 'sucesso' }, { t: chega(6, pr), som: 'sucesso' }, { t: 87.4, som: 'sucesso' })
+for (const t of Object.keys(corte)) eventos.push({ t: +t, som: 'vento' })
+const lista = ['girafa', 'bigorna', 'neblina', 'pipoca', 'trator', 'cotovelo', 'abajur', 'farofa', 'planeta', 'gaveta', 'cometa', 'sanfona']
+lista.forEach((p, i) => { $('#palavras').insertAdjacentHTML('beforeend', `<div class="palavra" style="left:${130 + i % 4 * 378}px;top:${340 + Math.floor(i / 4) * 134}px"><b>${i + 1}</b>${p}</div>`); eventos.push({ t: 1 + i * .25, som: 'pop', n: i }) })
+;[97.2, 98.6, 100].forEach((t, n) => eventos.push({ t, som: 'pop', n: n * 3 })); window.EVENTOS = { eventos, dur: DUR, jornada: JORNADA }
+$('#campos').innerHTML = Array.from({ length: 12 }, (_, i) => `<div style="display:inline-block;width:170px;height:78px;margin:${i < 2 ? 34 : 9}px ${i % 2 ? 0 : 16}px 9px 0;border:3px solid ${i ? '#ddd' : '#ff7a1a'};border-radius:16px;font-size:24px;color:#999;padding:18px;line-height:1.4">${i + 1}${i ? '' : '<span id="cursor" style="color:#141414;font-weight:700"> |</span>'}</div>`).join('')
+const virgula = x => x.toFixed(1).replace('.', ',')
+
+function entra(e, t, a, s) { const i = sai((t - a) / .7), o = s ? 1 - sai((t - s) / .3) : 1; e.style.opacity = i * o; e.style.transform = `translateY(${(1 - i) * 60 - (1 - o) * 30}px)` }
+window.desenhar = async t => {
+  let k = inicio.findLastIndex(x => t >= x); const l = t - inicio[k], fimCena = (inicio[k + 1] ?? DUR) - inicio[k]
+  document.querySelectorAll('.cena').forEach((c, i) => { c.style.visibility = i === k ? 'visible' : 'hidden' })
+  const s = $('#c' + k), suave = !corte[inicio[k + 1]] && k < 10
+  s.querySelectorAll('[data-a]').forEach(e => entra(e, l, +e.dataset.a, suave ? fimCena - .3 : 0))
+  if (k === 0) document.querySelectorAll('.palavra').forEach((p, i) => { const q = mola((l - 1 - i * .25) / .7), cai = lim((l - 5.2 - i * .06) / .9); p.style.opacity = lim((l - 1 - i * .25) / .12) * (1 - cai * .82); p.style.transform = `scale(${.6 + .4 * q}) translateY(${cai * cai * 26}px) rotate(${cai * (i % 2 ? 4 : -4)}deg)` })
+  if (k === 1) $('#cursor').style.opacity = l % 1 < .5 ? 1 : 0
+  if (k === 2) $('#sol').style.top = 960 - 420 * sai((l - .3) / 2.6) + 'px'
+  if (k === 3) { const x = lim(l, J0, J1) - J0; $('#relogio').innerHTML = virgula(x) + '<small>s</small>'; $('#relogio').style.color = l >= J1 ? 'var(--l)' : 'var(--p)'; $('#relogio').style.transformOrigin = '0 50%'; $('#relogio').style.transform = `scale(${l >= J1 ? 1 + .12 * Math.exp(-5 * (l - J1)) : 1})`; $('#cheio').style.width = x / 60 * 100 + '%' }
+  if (k === 4) { const q = sai((l - .3) / 1.4); $('#placar').textContent = virgula(JORNADA * q) + ' s'; $('#cheio2').style.width = JORNADA / 60 * 100 * q + '%' }
+  const d = T[k]
+  if (d) {
+    const C = CENAS[d.c]; let ac = 0, o = d.p.at(-1)[1]
+    for (const [a, b, dur] of d.p) { if (l < ac + dur) { o = a + (l - ac) * (b - a) / dur; break } ac += dur }
+    const q = C.quadros[Math.max(0, C.quadros.findLastIndex(x => x.t <= o))], img = s.querySelector('img')
+    if (!img.src.endsWith(q.f)) { img.src = 'quadros/' + q.f; await img.decode() }
+    let i = Math.max(0, d.z.findLastIndex(x => x[0] <= l)); const a = d.z[i], b = d.z[i + 1] ?? a, u = a === b ? 0 : meio((l - a[0]) / (b[0] - a[0])), mix = n => a[n] + (b[n] - a[n]) * u
+    const e = sai((l - .1) / .9), cam = s.querySelector('.cam'); cam.style.transformOrigin = `${mix(2) * 100}% ${mix(3) * 100}%`
+    cam.style.transform = `translateY(${(1 - e) * 260 }px) scale(${mix(1)})`
+    const w = d.c === 'provas' ? 900 : 420, h = w * C.altura / C.largura, m = d.toques.findLast(x => l >= x.t - .35 && l < x.t + .7), dedo = s.querySelector('.dedo'), anel = s.querySelector('.anel')
+    dedo.style.opacity = anel.style.opacity = 0
+    if (m) { const r = l - m.t; for (const z of [dedo, anel]) { z.style.left = m.x * w + 'px'; z.style.top = m.y * h + (d.c === 'provas' ? 0 : 13) + 'px' } dedo.style.opacity = r < .13 ? lim((r + .35) / .25) : 1 - lim((r - .13) / .25); dedo.style.transform = `scale(${r < 0 ? 1.5 - .5 * sai((r + .35) / .35) : r < .13 ? 1 - r * 1.8 : .8})`; if (r > .13) { const v = (r - .13) / .5; anel.style.opacity = 1 - lim(v); anel.style.transform = `scale(${.8 + 1.6 * sai(v)})` } }
+    s.querySelectorAll('.fala').forEach((e, n) => entra(e, l, d.f[n][0] + .15, d.f[n][1] >= fimCena ? 0 : d.f[n][1] - .15))
+    if (d.selo) { const z = s.querySelector('.selo'); z.style.opacity = l > d.selo[0] && l < d.selo[1] ? 1 : 0 }
+  }
+  let f = -1.4, bola = 0, cor = '#ff7a1a'
+  for (const [c, tipo] of Object.entries(corte)) { const r = t - c; if (tipo === 'faixa' && Math.abs(r) < .55) f = (r < 0 ? -(1 - meio((r + .55) / .55)) : meio(r / .55)) * 1.4; if (tipo === 'bola' && r < 0 && r > -.6) bola = meio((r + .6) / .6) * 2500 }
+  $('#f2').style.transform = `translateX(${f * 2000 - 190}px) skewX(-8deg)`; $('#f1').style.transform = `translateX(${f * 2000 - 190 + (f === -1.4 ? -400 : f < 0 ? 130 : -130)}px) skewX(-8deg)`
+  Object.assign($('#bola').style, { width: bola + 'px', height: bola + 'px', left: 960 - bola / 2 + 'px', top: 1080 - bola / 2 + 'px', background: cor })
+  $('#andamento').style.width = t / DUR * 1920 + 'px'; $('#andamento').style.background = s.classList.contains('laranja') ? '#141414' : '#ff7a1a'
+  await new Promise(r => requestAnimationFrame(() => r()))
+}
+</script>

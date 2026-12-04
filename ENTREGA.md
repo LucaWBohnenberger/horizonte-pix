@@ -7,7 +7,7 @@ Aba "Meu projeto" em hacklabglina.com/times. Prazo: 04/12/2026, 23h59.
 ```text
 Para ter uma cota digital, ainda pedem que a pessoa guarde 12 palavras secretas e assine mensagens que ninguém entende. Um cliente de 55 anos, que nunca instalou nada disso, para no primeiro passo.
 
-O Horizonte troca tudo isso por um Pix. A pessoa entra com biometria, escolhe o valor, paga um Pix de teste e recebe o recibo com as cotas. No vídeo, a jornada levou 13 segundos, do primeiro toque ao recibo. Nenhum termo técnico aparece nas telas do aplicativo.
+O Horizonte troca tudo isso por um Pix. A pessoa entra com biometria, escolhe o valor, paga um Pix de teste e recebe o recibo com as cotas. No vídeo, a jornada levou 10 segundos, do primeiro toque ao recibo. Nenhum termo técnico aparece nas telas do aplicativo.
 
 A cota é dela. Só a biometria dela autoriza um resgate, e o site não consegue mover nada sozinho.
 
@@ -89,7 +89,7 @@ Na rede de teste pública: dez situações de falha, 10 de 10 como esperado, e a
 
 COMO O TEMPO FOI MEDIDO
 
-Do toque em "Entrar" até o recibo aparecer, já confirmado na rede. No vídeo foram cerca de 13 segundos, com toques automáticos e pausas de leitura. Não houve medição com pessoas reais.
+Do toque em "Entrar" até o recibo aparecer, já confirmado na rede. No vídeo foram 10,2 segundos, com toques automáticos e pausas de leitura. Não houve medição com pessoas reais.
 
 TECNOLOGIAS
 
@@ -124,7 +124,7 @@ viem, OpenZeppelin Contracts e qrcode-generator, todos com licença MIT. Só no 
 ```text
 Ferramenta usada: Claude Code, da Anthropic.
 
-Para quê: pesquisa sobre o edital, a rede de teste e as referências do desafio; escrita dos contratos, do servidor, da interface e dos testes; execução dos testes; gravação automática do vídeo a partir do aplicativo real; e redação do README e dos textos desta página.
+Para quê: pesquisa sobre o edital, a rede de teste e as referências do desafio; escrita dos contratos, do servidor, da interface e dos testes; execução dos testes; gravação automática do vídeo a partir do aplicativo real; composição da trilha por código, sem músicas de terceiros; e redação do README e dos textos desta página.
 
 Papel do autor: escolha do desafio, requisitos, direção de produto (interface o mais simples possível), referência visual e cores.
 

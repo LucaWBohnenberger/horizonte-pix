@@ -7,7 +7,7 @@ Hacklab Glina 2026, desafio 8. **Cenário fictício: nenhum dinheiro, banco, cad
 | | |
 |---|---|
 | Aplicativo | LINK_APP |
-| Vídeo (2min22s) | LINK_APP/pitch |
+| Vídeo (2min04s) | LINK_APP/pitch |
 | Testes de falha ao vivo | LINK_APP/provas |
 | Contratos | [cotas e cofre](https://explore.testnet.tempo.xyz/address/0x14b63ab98d445ff166ae05bd6d4397e71548abfa), [criação de contas](https://explore.testnet.tempo.xyz/address/0xc536b2803650dc7c0d27134e1aedce7560f3cd72), código verificado |
 
@@ -101,11 +101,11 @@ npm run implantar
 npm start
 ```
 
-`node video/percurso.mjs` percorre o aplicativo em um Chrome com leitor de biometria virtual e acusa termo técnico na tela. `node video/gravar.mjs` refaz o vídeo.
+`node video/percurso.mjs` percorre o aplicativo em um Chrome com leitor de biometria virtual e acusa termo técnico na tela. `node video/gravar.mjs` grava as cenas no aplicativo real e `node video/montar.mjs` monta o vídeo (pede ffmpeg e Python com numpy e scipy). A música e os sons são sintetizados por `video/trilha.py`, sem gravações de terceiros.
 
 ## Como o tempo é medido
 
-Começa no toque em "Entrar" (ou em "Comprar", para quem já tem conta) e termina quando o recibo aparece, depois da confirmação na rede. O recibo detalha cada etapa. No vídeo a jornada levou cerca de 13 segundos, com toques automáticos e pausas de leitura. Não foi medida com pessoas reais.
+Começa no toque em "Entrar" (ou em "Comprar", para quem já tem conta) e termina quando o recibo aparece, depois da confirmação na rede. O recibo detalha cada etapa. No vídeo a jornada levou 10,2 segundos, com toques automáticos e pausas de leitura. Não foi medida com pessoas reais.
 
 ## Limites conhecidos
 
@@ -129,4 +129,4 @@ A organização visual segue convenções de aplicativos de banco digital brasil
 
 ## Uso de IA
 
-O código, os testes, os textos e o vídeo foram produzidos com o Claude Code (Anthropic), a partir do desafio escolhido e das decisões de produto e identidade visual do autor. O aplicativo não usa IA para funcionar.
+O código, os testes, os textos, o vídeo e a trilha foram produzidos com o Claude Code (Anthropic), a partir do desafio escolhido e das decisões de produto e identidade visual do autor. O aplicativo não usa IA para funcionar.
