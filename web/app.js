@@ -56,7 +56,7 @@ const iniciarTempo = () => { marca = { inicio: performance.now(), etapas: [] } }
 let contaPronta = null
 async function entrada() {
   const bio = await temBiometria()
-  tela(`<div class="capa"><div class="marca">Horizonte</div><svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="200" cy="130" r="92"/></svg></div>
+  tela(`<div class="capa"><div class="marca">Horizonte</div><svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="200" cy="130" r="118"/></svg></div>
     <h1>Do Pix à sua cota em menos de um minuto.</h1><p>Entre, pague e pronto. Sem senha para decorar.</p>
     <div class="base">
       ${bio ? `<button class="botao" id="bio">${ico('digital')} Entrar com biometria</button><button class="botao claro" id="teste">Testar sem biometria</button>` : '<button class="botao" id="teste">Entrar</button>'}

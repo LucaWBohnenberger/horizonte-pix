@@ -157,8 +157,8 @@ export async function tratarHttp(app, req, res) {
   let corpo = ''
   const ip = process.env.VERCEL ? String(req.headers['x-real-ip'] ?? '') : req.socket.remoteAddress
   if (req.method === 'POST') {
-    if (req.body !== undefined && req.readableEnded) corpo = typeof req.body === 'string' ? req.body : JSON.stringify(req.body)
-    else for await (const p of req) if (corpo.length <= 8192) corpo += p // o excesso é descartado e o pedido, recusado
+    for await (const p of req) if (corpo.length <= 8192) corpo += p // o excesso é descartado e o pedido, recusado
+    if (!corpo) try { if (req.body) corpo = typeof req.body === 'string' ? req.body : JSON.stringify(req.body) } catch { corpo = '{' } // nuvem que já leu o corpo
   }
   const r = await app.atender({ metodo: req.method, url: req.url, corpo, cabecalhos: req.headers, ip })
   res.writeHead(r.status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' })
