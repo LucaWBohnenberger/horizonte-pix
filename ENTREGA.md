@@ -24,15 +24,15 @@ Funciona em rede de teste pública, com contratos verificados. Qualquer pessoa p
 
 ## Link para o vídeo pitch
 
-LINK_APP/pitch
+https://horizonte-pix.vercel.app/pitch
 
 ## Link para o repositório público
 
-LINK_REPO
+https://github.com/LucaWBohnenberger/horizonte-pix
 
 ## Link da solução
 
-LINK_APP
+https://horizonte-pix.vercel.app
 
 ## Detalhes do projeto (5484 de 15.000)
 

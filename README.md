@@ -6,9 +6,9 @@ Hacklab Glina 2026, desafio 8. **Cenário fictício: nenhum dinheiro, banco, cad
 
 | | |
 |---|---|
-| Aplicativo | LINK_APP |
-| Vídeo (2min20s) | LINK_APP/pitch |
-| Testes de falha ao vivo | LINK_APP/provas |
+| Aplicativo | https://horizonte-pix.vercel.app |
+| Vídeo (2min20s) | https://horizonte-pix.vercel.app/pitch |
+| Testes de falha ao vivo | https://horizonte-pix.vercel.app/provas |
 | Contratos | [cotas e cofre](https://explore.testnet.tempo.xyz/address/0x128cc4502658dd0e5104b002169a6e98eb2b7a8e), [criação de contas](https://explore.testnet.tempo.xyz/address/0x1b74417215f319e987c75273d46340d79b6e1966), código verificado |
 
 ![Telas do aplicativo](docs/telas.png)

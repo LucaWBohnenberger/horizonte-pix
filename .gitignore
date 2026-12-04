@@ -8,3 +8,5 @@ video/quadros/
 public/app.js
 public/provas.js
 .claude/
+.env.*
+!.env.example
