@@ -33,7 +33,7 @@ test('jornada completa: entrar, pagar, receber, conferir, resgatar e ser pago', 
   const recibo = await pedir(`${url}/api/recibo?txid=${c.txid}`)
   assert.equal(recibo.pronto, true); assert.equal(recibo.centavos, 10000)
   const { d, r: pedido } = await pedirResgate(url, p, 500)
-  assert.equal(d.frase, 'Resgatar 5,00 cotas e receber R$ 50,00 na minha conta de teste.')
+  assert.equal(d.frase, 'Resgatar 5,00 cotas e receber R$ 50,00 na minha conta.')
   const pago = await pedir(url + '/custodia/pagar', { pedido: pedido.pedido })
   assert.equal(pago.estado, 'pago'); assert.ok(pago.conferencias.every(x => x.ok)); assert.equal(pago.conferencias.length, 5)
   const deNovo = await pedir(url + '/custodia/pagar', { pedido: pedido.pedido })

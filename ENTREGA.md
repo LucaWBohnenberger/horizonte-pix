@@ -2,18 +2,18 @@
 
 Aba "Meu projeto" em hacklabglina.com/times. Prazo: 04/12/2026, 23h59.
 
-## Resumo do projeto (1243 de 1.500)
+## Resumo do projeto (1246 de 1.500)
 
 ```text
 Para ter uma cota digital, ainda pedem que a pessoa guarde 12 palavras secretas e assine mensagens que ninguém entende. Um cliente de 55 anos, que nunca instalou nada disso, para no primeiro passo.
 
-O Horizonte troca tudo isso por um Pix. A pessoa entra com biometria, escolhe o valor, paga um Pix de teste e recebe o recibo com as cotas. No vídeo, a jornada levou 10 segundos, do primeiro toque ao recibo. Nenhum termo técnico aparece nas telas do aplicativo.
+O Horizonte troca tudo isso por um Pix. A pessoa entra com biometria, escolhe o valor, paga um Pix de teste e recebe o recibo com as cotas. No vídeo, a jornada levou 11 segundos, do primeiro toque ao recibo. Nenhum termo técnico aparece nas telas do aplicativo.
 
 A cota é dela. Só a biometria dela autoriza um resgate, e o site não consegue mover nada sozinho.
 
 Duas ideias sustentam o projeto:
 
-1. O contrato escreve, em português, a frase que a pessoa autoriza: "Resgatar 5,00 cotas e receber R$ 50,00 na minha conta de teste." Essa frase faz parte da assinatura. Se uma tela mentir, a autorização não vale.
+1. O contrato escreve, em português, a frase que a pessoa autoriza: "Resgatar 5,00 cotas e receber R$ 50,00 na minha conta." Essa frase faz parte da assinatura. Se uma tela mentir, a autorização não vale.
 
 2. O contrato é a memória do pagamento. Aviso repetido, cinco avisos juntos ou servidor reiniciado: o mesmo Pix nunca vira duas cotas.
 
@@ -34,7 +34,7 @@ LINK_REPO
 
 LINK_APP
 
-## Detalhes do projeto (5464 de 15.000)
+## Detalhes do projeto (5484 de 15.000)
 
 ```text
 O QUE A SOLUÇÃO FAZ
@@ -43,8 +43,8 @@ O Horizonte leva uma pessoa do Pix à cota em menos de um minuto, sem senha, sem
 
 COMO TESTAR (1 minuto, sem login e sem instalar nada)
 
-1. Abra o link da solução e toque em "Entrar com biometria". Se o aparelho não tiver leitor, use "Testar sem biometria".
-2. Escolha o valor, toque em "Continuar" e depois em "Simular pagamento". O recibo mostra o tempo total. Em "Detalhes" há o tempo de cada etapa.
+1. Abra o link da solução e toque em "Entrar com biometria". Se o aparelho não tiver leitor, use "Entrar sem biometria".
+2. Escolha o valor, toque em "Continuar" e depois em "Pagar R$ 100,00" (nada é cobrado). O recibo mostra o tempo total. Em "Detalhes" há o tempo de cada etapa.
 3. Toque em "Ver minhas cotas" e em "Resgatar". Leia a frase antes de autorizar.
 4. Toque em "Perdi o celular" e confirme com duas pessoas. Depois da espera, o aparelho novo assume.
 5. Toque em "Provas" e em "Rodar as dez situações". Elas rodam na hora, na rede de teste pública.
@@ -89,15 +89,15 @@ Na rede de teste pública: dez situações de falha, 10 de 10 como esperado, e a
 
 COMO O TEMPO FOI MEDIDO
 
-Do toque em "Entrar" até o recibo aparecer, já confirmado na rede. No vídeo foram 10,2 segundos, com toques automáticos e pausas de leitura. Não houve medição com pessoas reais.
+Do toque em "Entrar" até o recibo aparecer, já confirmado na rede. No vídeo foram 10,7 segundos, com toques automáticos e pausas de leitura. Não houve medição com pessoas reais.
 
 TECNOLOGIAS
 
 Solidity e OpenZeppelin Contracts, JavaScript com Node, viem e Web Authentication. Rede Tempo Moderato, de teste. Interface sem framework.
 
 Contratos verificados:
-- Cotas e cofre: 0x14b63ab98d445ff166ae05bd6d4397e71548abfa
-- Criação de contas: 0xc536b2803650dc7c0d27134e1aedce7560f3cd72
+- Cotas e cofre: 0x128cc4502658dd0e5104b002169a6e98eb2b7a8e
+- Criação de contas: 0x1b74417215f319e987c75273d46340d79b6e1966
 - Explorador: https://explore.testnet.tempo.xyz
 
 DADOS FICTÍCIOS
@@ -119,7 +119,7 @@ COMPONENTES DE TERCEIROS
 viem, OpenZeppelin Contracts e qrcode-generator, todos com licença MIT. Só no desenvolvimento: solc-js e esbuild (MIT) e Anvil (MIT ou Apache-2.0). Nenhum componente copyleft integra a solução. Não há imagens, fontes ou marcas de terceiros. A organização visual segue convenções de aplicativos de banco digital brasileiros, sem vínculo com nenhum deles.
 ```
 
-## Uso de IA (790 de 3.000)
+## Uso de IA (861 de 3.000)
 
 ```text
 Ferramenta usada: Claude Code, da Anthropic.

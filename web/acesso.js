@@ -23,7 +23,7 @@ export async function criarAcesso(modo) {
     return { modo, id, credencial: keccak256(un64(id)), x: String(num(pub.slice(1, 33))), y: String(num(pub.slice(33))) }
   }
   const c = await navigator.credentials.create({ publicKey: {
-    challenge: aleatorio(32), rp: { name: 'Horizonte (teste)', id: location.hostname }, user: { id: aleatorio(16), name: 'Minha conta de teste', displayName: 'Minha conta de teste' },
+    challenge: aleatorio(32), rp: { name: 'Horizonte', id: location.hostname }, user: { id: aleatorio(16), name: 'Minha conta', displayName: 'Minha conta' },
     pubKeyCredParams: [{ type: 'public-key', alg: -7 }], authenticatorSelection: { residentKey: 'required', userVerification: 'required' }, timeout: 60000,
   } })
   const spki = new Uint8Array(c.response.getPublicKey())

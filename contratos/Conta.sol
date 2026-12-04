@@ -59,7 +59,7 @@ contract Conta {
     // ---------- o que a pessoa lê e autoriza ----------
 
     function fraseResgate(uint256 cotas) public view returns (string memory) {
-        return string.concat("Resgatar ", Texto.decimal(cotas), " cotas e receber ", Texto.reais(fundo.valor(cotas)), " na minha conta de teste.");
+        return string.concat("Resgatar ", Texto.decimal(cotas), " cotas e receber ", Texto.reais(fundo.valor(cotas)), " na minha conta.");
     }
 
     function fraseLimite(uint256 centavos) public pure returns (string memory) {

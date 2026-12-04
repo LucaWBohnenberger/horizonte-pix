@@ -4,6 +4,7 @@ import { parseEventLogs } from 'viem'
 import { abi, nomeDoErro, RedeIndisponivel } from './rede.js'
 import { Recusa } from './cripto.js'
 
+const br = c => (Number(c) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2 })
 export function criarCustodia({ rede }) {
   const ler = (f, a, extra) => rede.ler('FundoHorizonte', rede.enderecos.fundo, f, a, extra)
   const igual = (a, b) => a?.toLowerCase() === b?.toLowerCase()
@@ -28,8 +29,8 @@ export function criarCustodia({ rede }) {
     const frases = parseEventLogs({ abi: abi.Conta, logs: recibo.logs.filter(l => igual(l.address, p.conta)), eventName: 'Autorizado' })
     conferir('Quem autorizou é o dono das cotas', criada && frases.length === 1 && frases[0].args.frase === fraseCerta && igual(r.conta, p.conta), frases[0]?.args.frase ?? 'sem autorização')
     conferir('O cadastro da pessoa está habilitado', elegivel, p.conta)
-    conferir('O valor usou o preço da cota vigente', p.preco === preco && p.centavos === p.cotas * preco / 100n, `${p.cotas} centésimos de cota × R$ ${Number(preco) / 100} = R$ ${(Number(p.centavos) / 100).toFixed(2)}`)
-    conferir('Há dinheiro no cofre', cofre >= p.centavos || r.estado === 2, `R$ ${(Number(cofre) / 100).toFixed(2)} no cofre de teste`)
+    conferir('O valor usou o preço da cota vigente', p.preco === preco && p.centavos === p.cotas * preco / 100n, `${br(p.cotas)} cotas × R$ ${br(preco)} = R$ ${br(p.centavos)}`)
+    conferir('Há dinheiro no cofre', cofre >= p.centavos || r.estado === 2, `R$ ${br(cofre)} no cofre`)
 
     const ordem = await ler('ordemDoResgate', [p.id])
     const base = { id: Number(p.id), conta: p.conta, cotas: Number(p.cotas), centavos: Number(p.centavos), ordem, pedido: transacao, conferencias }

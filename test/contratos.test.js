@@ -37,8 +37,8 @@ test('quem não é o operador não emite cota', async () => {
 
 test('a frase em português sai do contrato e bate com os números executados', async () => {
   const p = await novaConta(rede)
-  assert.equal(await conta(p.conta, 'fraseResgate', [123450n]), 'Resgatar 1.234,50 cotas e receber R$ 12.345,00 na minha conta de teste.')
-  assert.equal(await conta(p.conta, 'fraseResgate', [100005n]), 'Resgatar 1.000,05 cotas e receber R$ 10.000,50 na minha conta de teste.')
+  assert.equal(await conta(p.conta, 'fraseResgate', [123450n]), 'Resgatar 1.234,50 cotas e receber R$ 12.345,00 na minha conta.')
+  assert.equal(await conta(p.conta, 'fraseResgate', [100005n]), 'Resgatar 1.000,05 cotas e receber R$ 10.000,50 na minha conta.')
 })
 
 test('tela mentirosa: assinar uma frase diferente da que será executada não funciona', async () => {

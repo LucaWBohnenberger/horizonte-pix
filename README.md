@@ -7,23 +7,23 @@ Hacklab Glina 2026, desafio 8. **Cenário fictício: nenhum dinheiro, banco, cad
 | | |
 |---|---|
 | Aplicativo | LINK_APP |
-| Vídeo (2min04s) | LINK_APP/pitch |
+| Vídeo (2min20s) | LINK_APP/pitch |
 | Testes de falha ao vivo | LINK_APP/provas |
-| Contratos | [cotas e cofre](https://explore.testnet.tempo.xyz/address/0x14b63ab98d445ff166ae05bd6d4397e71548abfa), [criação de contas](https://explore.testnet.tempo.xyz/address/0xc536b2803650dc7c0d27134e1aedce7560f3cd72), código verificado |
+| Contratos | [cotas e cofre](https://explore.testnet.tempo.xyz/address/0x128cc4502658dd0e5104b002169a6e98eb2b7a8e), [criação de contas](https://explore.testnet.tempo.xyz/address/0x1b74417215f319e987c75273d46340d79b6e1966), código verificado |
 
 ![Telas do aplicativo](docs/telas.png)
 
 ## Teste em um minuto
 
-1. Abra o aplicativo e toque em **Entrar com biometria**. Sem leitor no aparelho, use **Testar sem biometria**.
-2. Escolha o valor, toque em **Continuar** e em **Simular pagamento**. O recibo mostra o tempo total.
+1. Abra o aplicativo e toque em **Entrar com biometria**. Sem leitor no aparelho, use **Entrar sem biometria**.
+2. Escolha o valor, toque em **Continuar** e em **Pagar R$ 100,00** (nada é cobrado). O recibo mostra o tempo total.
 3. Na tela inicial, toque em **Resgatar** e leia a frase antes de autorizar.
 4. Toque em **Perdi o celular** para trocar de aparelho com a ajuda de duas pessoas.
 5. Em **Provas**, toque em **Rodar as dez situações**.
 
 ## O que tem de novo
 
-**O contrato escreve a frase que a pessoa autoriza.** Em geral a tela mostra um texto e o aparelho assina outra coisa, um código ilegível. Aqui a função [`fraseResgate`](contratos/Conta.sol) monta, dentro do contrato, "Resgatar 5,00 cotas e receber R$ 50,00 na minha conta de teste." a partir dos números que serão executados. O resumo dessa frase é o que a biometria assina. Uma tela adulterada produz uma assinatura que o contrato recusa. Há um teste para isso: "tela mentirosa".
+**O contrato escreve a frase que a pessoa autoriza.** Em geral a tela mostra um texto e o aparelho assina outra coisa, um código ilegível. Aqui a função [`fraseResgate`](contratos/Conta.sol) monta, dentro do contrato, "Resgatar 5,00 cotas e receber R$ 50,00 na minha conta." a partir dos números que serão executados. O resumo dessa frase é o que a biometria assina. Uma tela adulterada produz uma assinatura que o contrato recusa. Há um teste para isso: "tela mentirosa".
 
 **O contrato é a memória do pagamento.** O "já processei este Pix" fica gravado junto com as cotas, na mesma transação. O servidor não tem banco de dados e pode reiniciar a qualquer momento. Dois servidores que não se conhecem não conseguem emitir duas vezes.
 
@@ -101,18 +101,18 @@ npm run implantar
 npm start
 ```
 
-`node video/percurso.mjs` percorre o aplicativo em um Chrome com leitor de biometria virtual e acusa termo técnico na tela. `node video/gravar.mjs` grava as cenas no aplicativo real e `node video/montar.mjs` monta o vídeo (pede ffmpeg e Python com numpy e scipy). A música e os sons são sintetizados por `video/trilha.py`, sem gravações de terceiros.
+`node video/percurso.mjs` percorre o aplicativo em um Chrome com leitor de biometria virtual e acusa termo técnico na tela. `node video/gravar.mjs` grava as cenas no aplicativo real e `node video/montar.mjs` monta o vídeo (pede ffmpeg e Python com numpy e scipy). A música e os sons são sintetizados por `video/trilha.py`, sem gravações de terceiros. O vídeo apresenta o produto e esconde os avisos de ambiente de teste; o que é simulado está em "Limites conhecidos" e na página do vídeo.
 
 ## Como o tempo é medido
 
-Começa no toque em "Entrar" (ou em "Comprar", para quem já tem conta) e termina quando o recibo aparece, depois da confirmação na rede. O recibo detalha cada etapa. No vídeo a jornada levou 10,2 segundos, com toques automáticos e pausas de leitura. Não foi medida com pessoas reais.
+Começa no toque em "Entrar" (ou em "Comprar", para quem já tem conta) e termina quando o recibo aparece, depois da confirmação na rede. O recibo detalha cada etapa. No vídeo a jornada levou 10,7 segundos, com toques automáticos e pausas de leitura. Não foi medida com pessoas reais.
 
 ## Limites conhecidos
 
 - Pix, banco, cadastro e reais são simulados. O cadastro habilita toda conta nova.
 - A biometria foi testada com o leitor virtual do Chrome, não em vários celulares físicos.
 - As chaves das três pessoas de confiança ficam no navegador de quem testa, para a demonstração caber em uma pessoa. Em produção, cada uma usaria o próprio aparelho.
-- "Testar sem biometria" guarda uma chave não exportável no navegador. Limpar os dados do site apaga o acesso.
+- "Entrar sem biometria" guarda uma chave não exportável no navegador. Limpar os dados do site apaga o acesso.
 - A passkey vale para o endereço do site. Mudar de domínio exige recuperação.
 - O limite de requisições fica na memória de cada servidor. Em produção, iria para a borda.
 - Se o operador for comprometido, pode emitir cotas sem Pix até o limite por compra, e cada emissão fica pública. Em produção, a entrada seria atestada pela custódia.

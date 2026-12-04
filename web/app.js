@@ -59,9 +59,9 @@ async function entrada() {
   tela(`<div class="capa"><div class="marca">Horizonte</div><svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="200" cy="130" r="118"/></svg></div>
     <h1>Do Pix à sua cota em menos de um minuto.</h1><p>Entre, pague e pronto. Sem senha para decorar.</p>
     <div class="base">
-      ${bio ? `<button class="botao" id="bio">${ico('digital')} Entrar com biometria</button><button class="botao claro" id="teste">Testar sem biometria</button>` : '<button class="botao" id="teste">Entrar</button>'}
+      ${bio ? `<button class="botao" id="bio">${ico('digital')} Entrar com biometria</button><button class="botao claro" id="teste">Entrar sem biometria</button>` : '<button class="botao" id="teste">Entrar</button>'}
       ${bio ? '<button class="atalho" id="volta">Já tenho conta</button>' : ''}
-      <p class="pequeno">Ambiente de teste. Nenhum dinheiro é real.</p>
+      <p class="pequeno ambiente">Ambiente de teste</p>
     </div>`, 'entrada')
   const novo = modo => async ev => {
     iniciarTempo()
@@ -93,7 +93,7 @@ async function inicio() {
     <nav class="atalhos"><button class="atalho" id="comprar"><span>${ico('mais')}</span>Comprar</button><button class="atalho" id="resgatar"><span>${ico('sair')}</span>Resgatar</button><button class="atalho" id="celular"><span>${ico('chave')}</span>Perdi o celular</button><a class="atalho" href="/provas"><span>${ico('prova')}</span>Provas</a></nav>
     ${d?.recuperacao ? '<div class="alerta"><strong>Pediram para trocar o celular da sua conta.</strong><p>Se não foi você, cancele agora.</p><button class="botao" id="cancelar">Cancelar a troca</button></div>' : ''}
     <div class="faixa"><h2>Histórico</h2>${S.historico.length ? `<ul class="lista">${S.historico.map(h => `<li><span class="bola">${ico(h.tipo === 'compra' ? 'mais' : 'sair')}</span><span class="meio"><strong>${h.tipo === 'compra' ? 'Compra' : 'Resgate'}</strong><span class="suave pequeno">${cotas(h.cotas)} · ${new Date(h.quando).toLocaleDateString('pt-BR')}</span></span><b>${v(reais(h.centavos))}</b></li>`).join('')}</ul>` : '<p class="suave">Suas compras aparecem aqui.</p>'}</div>
-    <p class="suave pequeno base">Ambiente de teste. Nenhum dinheiro é real.</p>`)
+    <p class="suave pequeno base ambiente">Ambiente de teste</p>`)
   ao('#olho', () => { S.oculto = !S.oculto; salvar(); inicio() })
   ao('#comprar', () => { iniciarTempo(); valor() })
   ao('#resgatar', () => S.dados?.cotas ? resgatar() : recado('Você ainda não tem cotas para resgatar.'))
@@ -126,8 +126,8 @@ function pix(cob) {
   const q = qrcode(0, 'M'); q.addData(cob.copiaECola); q.make()
   const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`
   tela(`${topo}<h1>Pague ${reais(cob.centavos)} com Pix</h1><p class="suave">Você recebe ${cotas(cob.cotas)} assim que o pagamento for confirmado.</p>
-    <div class="qr"><svg viewBox="0 0 ${n} ${n}" role="img" aria-label="Código QR de teste, sem valor"><path d="${d}"/></svg></div><span class="etiqueta">Pix de teste, sem valor</span>
-    <p class="suave pequeno" id="vence"></p><div class="base"><button class="botao" id="pagar">Simular pagamento</button></div>`)
+    <div class="qr"><svg viewBox="0 0 ${n} ${n}" role="img" aria-label="Código QR de teste, sem valor"><path d="${d}"/></svg></div><span class="etiqueta ambiente">Pix de teste</span>
+    <p class="suave pequeno" id="vence"></p><div class="base"><button class="botao" id="pagar">Pagar ${reais(cob.centavos)}</button></div>`)
   no('#vence').style.cssText = 'text-align:center;margin-top:12px'
   const conta = () => { const s = Math.max(0, cob.venceEm - Math.floor(Date.now() / 1000)); no('#vence').textContent = s ? `Vale por ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : 'Este código venceu. Volte e gere outro.'; no('#pagar').disabled = !s }
   conta(); a_cada(1000, conta)
@@ -193,7 +193,7 @@ function confirmarResgate(q, p) {
       passo(3); await atualizar()
       if (pago.estado !== 'pago') return problema('Seu pedido foi registrado, mas o pagamento ficou retido para conferência. Suas cotas estão reservadas.')
       S.historico.unshift({ tipo: 'resgate', cotas: pago.cotas, centavos: pago.centavos, quando: Date.now() }); salvar()
-      tela(`<div class="selo">${ico('ok')}</div><h1>${reais(pago.centavos)} na sua conta de teste</h1><p class="suave">Antes de pagar, conferimos:</p><ul class="confere">${pago.conferencias.map(c => `<li class="${c.ok ? '' : 'nao'}">${ico(c.ok ? 'ok' : 'x')}<span>${esc(c.o_que)}</span></li>`).join('')}</ul>
+      tela(`<div class="selo">${ico('ok')}</div><h1>${reais(pago.centavos)} na sua conta</h1><p class="suave">Antes de pagar, conferimos:</p><ul class="confere">${pago.conferencias.map(c => `<li class="${c.ok ? '' : 'nao'}">${ico(c.ok ? 'ok' : 'x')}<span>${esc(c.o_que)}</span></li>`).join('')}</ul>
         <details><summary>Detalhes</summary><dl>${pago.conferencias.map(c => `<div><dt>${esc(c.o_que)}</dt><dd>${esc(c.prova)}</dd></div>`).join('')}<div><dt>Ordem de pagamento</dt><dd>${esc(pago.ordem)}</dd></div></dl></details>
         <div class="base"><button class="botao" id="fim">Voltar ao início</button><a class="botao claro" target="_blank" rel="noopener" href="${esc(r.conferir ?? '/provas')}">Conferir no registro público</a></div>`)
       ao('#fim', inicio)
@@ -203,10 +203,10 @@ function confirmarResgate(q, p) {
 
 // ---------- perdi o celular ----------
 function perdi() {
-  if (!S.pessoas.length) return recado('As pessoas de confiança desta demonstração ficaram no navegador em que a conta foi criada.')
+  if (!S.pessoas.length) return recado('As pessoas de confiança ficaram no navegador em que a conta foi criada.')
   tela(`${topo}<h1>Perdeu o celular?</h1><p class="suave">Duas das suas três pessoas de confiança confirmam que é você. Suas cotas continuam suas, e o celular antigo para de funcionar.</p>
-    <ul class="lista">${S.pessoas.map(p => `<li><span class="bola">${ico('pessoa')}</span><strong>${esc(p.nome)}</strong></li>`).join('')}</ul><p class="suave pequeno">Nesta demonstração você faz o papel delas.</p>
-    <div class="base"><button class="botao" id="ok">Simular celular novo</button></div>`)
+    <ul class="lista">${S.pessoas.map(p => `<li><span class="bola">${ico('pessoa')}</span><strong>${esc(p.nome)}</strong></li>`).join('')}</ul><p class="suave pequeno ambiente">No ambiente de teste, você responde por elas.</p>
+    <div class="base"><button class="botao" id="ok">Usar um celular novo</button></div>`)
   ao('#voltar', inicio)
   ao('#ok', ev => ocupado(ev.currentTarget, 'Preparando…', async () => {
     const novo = await criarAcesso(S.acesso.modo), q = `conta=${S.conta}&credencial=${novo.credencial}&x=${novo.x}&y=${novo.y}`
@@ -220,7 +220,7 @@ const cancelarTroca = b => ocupado(b, 'Cancelando…', async () => {
 })
 function confirmacoes(novo, frase) {
   let votos = 0
-  tela(`<h1>Peça duas confirmações</h1><p class="suave">Toque em duas pessoas para confirmar no lugar delas.</p><div class="base" id="gente">${S.pessoas.map((p, i) => `<button class="botao claro" data-i="${i}">${esc(p.nome)}</button>`).join('')}</div><p class="aviso suave" id="nota"></p><div class="base"><button class="botao claro" id="cancelar" hidden>Não fui eu. Cancelar a troca</button></div>`)
+  tela(`<h1>Peça duas confirmações</h1><p class="suave">Duas das três pessoas precisam confirmar.</p><div class="base" id="gente">${S.pessoas.map((p, i) => `<button class="botao claro" data-i="${i}">${esc(p.nome)}</button>`).join('')}</div><p class="aviso suave" id="nota"></p><div class="base"><button class="botao claro" id="cancelar" hidden>Não fui eu. Cancelar a troca</button></div>`)
   no('#gente').style.marginTop = '0'
   app.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => ocupado(b, 'Confirmando…', async () => {
     const i = Number(b.dataset.i), assinatura = await privateKeyToAccount(S.pessoas[i].chave).signMessage({ message: frase })
@@ -229,7 +229,7 @@ function confirmacoes(novo, frase) {
     app.querySelectorAll('[data-i]').forEach(x => { x.disabled = true })
     const c = no('#cancelar'); c.hidden = false; let parou = false
     c.addEventListener('click', () => { parou = true; cancelarTroca(c) })
-    for (let s = (d.recuperacao?.faltam ?? 15) + 2; s > 0; s--) { if (parou) return; no('#nota').textContent = `Liberando em ${s} segundos. Essa espera existe para você poder cancelar uma troca que não pediu. Fora do teste, seriam 2 dias.`; await dorme(1000) }
+    for (let s = (d.recuperacao?.faltam ?? 15) + 2; s > 0; s--) { if (parou) return; no('#nota').innerHTML = `Liberando em ${s} segundos. Se não foi você quem pediu, cancele agora.<span class="ambiente"> Fora do ambiente de teste, o prazo é de 2 dias.</span>`; await dorme(1000) }
     if (parou) return; c.hidden = true
     for (let t = 0; ; t++) { try { S.dados = await api('/api/troca/concluir', { conta: S.conta }); break } catch (e) { if (t === 3) throw e; await dorme(2000) } }
     S.acesso = novo; salvar()

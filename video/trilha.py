@@ -44,9 +44,9 @@ R, A, B, G = (50, [62, 66, 69, 73]), (45, [61, 64, 69, 73]), (47, [62, 66, 71, 7
 MELODIA = [[(0, 78), (1.5, 76), (2, 74), (3, 81)], [(0, 80), (1.5, 76), (2.5, 73), (3, 76)], [(0, 78), (1.5, 74), (2, 71), (3, 74)], [(0, 76), (1, 74), (2, 79), (3.5, 78)]]
 # início e fim em segundos, acordes, e o que toca
 PARTES = [(0, 8, [B, G], 'tique'), (8, 14, [B, G, A], 'colchao arp'), (14, 20, [G, A, A], 'colchao arp meio'), (20, 42, [R, A, B, G], 'colchao arp bumbo palma chimbal baixo'),
-          (42, 48, [G, A, R], 'colchao arp melodia bumbo palma chimbal baixo'), (48, 66, [R, A, B, G], 'colchao arp bumbo chimbal baixo'), (66, 78, [B, G, B, A], 'colchao arp meio baixo'),
-          (78, 82, [G, A], 'colchao arp melodia bumbo palma chimbal baixo'), (82, 96, [B, G, R, A], 'colchao arp bumbo palma chimbal baixo'), (96, 106, [R, A, B, G], 'colchao arp melodia bumbo palma chimbal baixo'),
-          (106, 116, [G, A, B, G, A], 'colchao arp meio baixo'), (116, 122, [R, G, A], 'colchao arp melodia bumbo palma chimbal baixo')]
+          (42, 48, [G, A, R], 'colchao arp melodia bumbo palma chimbal baixo'), (48, 64, [R, A, B, G], 'colchao arp bumbo chimbal baixo'), (64, 74, [R, A, B, G, A], 'colchao arp melodia bumbo palma chimbal baixo'),
+          (74, 86, [B, G, B, A], 'colchao arp meio baixo'), (86, 98, [G, A, R, B, G, A], 'colchao arp melodia bumbo chimbal baixo'), (98, 112, [B, G, R, A], 'colchao arp bumbo palma chimbal baixo'), (112, 122, [G, A, B, G, A], 'colchao arp meio baixo'),
+          (122, 132, [R, A, B, G, A], 'colchao arp melodia bumbo palma chimbal baixo'), (132, 138, [R, G, A], 'colchao arp melodia bumbo palma chimbal baixo')]
 batidas = []
 for a, b, acordes, toca in PARTES:
     toca = toca.split()
@@ -71,8 +71,8 @@ for a, b, acordes, toca in PARTES:
             for i in (1, 3): por(seco, t0 + i * q, palma(), .10)
         if 'chimbal' in toca:
             for i in range(8): por(seco, t0 + i * q / 2, chimbal(35 if i % 2 else 80), .035 if i % 2 else .02, .25)
-for t in (20, 42, 96, 116): por(ar, t - 2, subida(2), .05); por(ar, t, chimbal(2.2 * 4), .12)
-for j, n in enumerate((38, 50, 57, 62, 66, 69, 74)): por(ar, 122 + j * .03, sino(n, 2), .09); por(ar, 122, colchao(n, 1), .018)
+for t in (20, 42, 98, 122, 132): por(ar, t - 2, subida(2), .05); por(ar, t, chimbal(2.2 * 4), .12)
+for j, n in enumerate((38, 50, 57, 62, 66, 69, 74)): por(ar, 138 + j * .03, sino(n, 2), .09); por(ar, 138, colchao(n, 1), .018)
 
 # O bumbo abre espaço: o resto abaixa um pouco a cada batida.
 g = np.ones(len(seco)); d = np.arange(int(SR * .3)) / SR
