@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run montar",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "functions": { "api/index.js": { "maxDuration": 60, "includeFiles": "contratos/*.json" } },
+  "rewrites": [{ "source": "/(api|banco|webhook|custodia)/:resto*", "destination": "/api/index" }],
+  "headers": [{ "source": "/(.*)", "headers": [
+    { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" },
+    { "key": "X-Content-Type-Options", "value": "nosniff" },
+    { "key": "Referrer-Policy", "value": "no-referrer" },
+    { "key": "Strict-Transport-Security", "value": "max-age=31536000" }
+  ] }]
+}

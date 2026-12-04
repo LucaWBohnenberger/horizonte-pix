@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Provas: do Pix à cota</title><meta name="theme-color" content="#ff7a1a">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="pagina">
+<p><a href="/">Voltar ao aplicativo</a></p>
+<h1>Não acredite em nós. Confira.</h1>
+<p class="suave">Esta página é para quem quer ver por dentro. O aplicativo não usa nenhum destes termos.</p>
+
+<h2>Tente quebrar</h2>
+<p>O botão cria uma conta descartável e roda dez situações agora, na rede de teste. Leva cerca de 20 segundos.</p>
+<button class="botao" id="rodar">Rodar as dez situações</button>
+<div id="saida" aria-live="polite"></div>
+
+<h2>Toda cota tem dinheiro no cofre</h2>
+<p id="lastro" class="suave">Consultando a rede de teste…</p>
+<div class="rolar"><table id="contratos"></table></div>
+
+<h2>O que some e o que fica com você</h2>
+<div class="rolar"><table>
+<tr><th>Momento</th><th>O que a pessoa vê</th><th>O que acontece por trás</th></tr>
+<tr><td>Entrar</td><td>Biometria</td><td>Passkey criada no aparelho. Conta inteligente criada enquanto ela escolhe o valor. Taxa de rede paga pelo serviço.</td></tr>
+<tr><td>Pagar</td><td>Um Pix</td><td>Cobrança selada, webhook assinado e idempotente.</td></tr>
+<tr><td>Receber</td><td>Um recibo</td><td>Dinheiro de teste entra no cofre e cotas saem na mesma transação.</td></tr>
+<tr><td><b>Resgatar</b></td><td><b>Uma frase para ler e autorizar</b></td><td>Decisão consciente. A frase é escrita pelo contrato e faz parte da assinatura. Tela que mente gera assinatura inválida.</td></tr>
+<tr><td><b>Perder o celular</b></td><td><b>Duas pessoas de confiança</b></td><td>Decisão consciente. Duas de três assinaturas, espera e cancelamento pelo dono.</td></tr>
+</table></div>
+
+<h2>O que ainda não é real</h2>
+<p>O Pix, o banco, o cadastro e os reais são simulados. As três pessoas de confiança ficam neste navegador para a demonstração. Pix e rede de cotas são sistemas separados: a troca é atômica entre o real de teste e a cota, e a ligação com o Pix é feita por repetição segura e conferência.</p>
+</main>
+<script src="provas.js" defer></script>
+</body>
+</html>

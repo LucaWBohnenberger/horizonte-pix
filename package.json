@@ -5,16 +5,22 @@
   "scripts": {
     "test": "node --test --test-concurrency=1 test/*.test.js",
     "compilar": "node scripts/compilar.mjs",
-    "start": "node servidor.js"
+    "start": "npm run -s montar && node --env-file=.env servidor.js",
+    "montar": "esbuild web/app.js web/provas.js --bundle --minify --target=es2022 --outdir=public",
+    "implantar": "node --env-file=.env scripts/implantar.mjs"
   },
   "type": "module",
   "dependencies": {
-    "@openzeppelin/contracts": "^5.6.1",
     "qrcode-generator": "^2.0.4",
     "viem": "^2.58.10"
   },
   "devDependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "esbuild": "^0.28.2",
     "hardhat": "^2.30.0",
     "solc": "^0.8.30"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
