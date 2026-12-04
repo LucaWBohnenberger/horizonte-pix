@@ -84,7 +84,7 @@ details { margin-top:14px } summary { cursor:pointer; padding:10px 0; font-weigh
 .recado { position:absolute; left:16px; right:16px; bottom:16px; background:var(--preto); color:var(--branco); border-radius:16px; padding:15px 18px; z-index:5 }
 
 /* provas */
-.pagina { max-width:820px; margin:0 auto; background:var(--branco); padding:32px 24px 64px } .pagina h1 { font-size:36px } .pagina h2 { margin:44px 0 10px; font-size:23px } .pagina p { max-width:64ch; margin-top:10px } .pagina .botao { max-width:360px; margin-top:18px }
+.pagina { max-width:820px; margin:0 auto; background:var(--branco); padding:32px 24px 64px } .pagina h1 { font-size:36px; margin-top:14px } .pagina h2 { margin:44px 0 10px; font-size:23px } .pagina p { max-width:64ch; margin-top:10px } .pagina .botao { max-width:360px; margin-top:18px }
 .rolar { overflow-x:auto; margin-top:16px } table { border-collapse:collapse; width:100%; font-size:15.5px } th,td { text-align:left; padding:12px 14px 12px 0; border-bottom:1px solid var(--linha); vertical-align:top } th { font-size:14px; color:var(--cinza); font-weight:600 } td small { display:block; color:var(--cinza) } .ok { color:var(--verde); font-weight:700; white-space:nowrap } .nok { color:var(--vermelho); font-weight:700 }
 video { width:100%; border-radius:16px; background:var(--preto); margin-top:20px; display:block }
 @media (prefers-reduced-motion:reduce) { *,*::before { animation-duration:.01ms !important } .passos .agora i { border-right-color:var(--laranja) } }
