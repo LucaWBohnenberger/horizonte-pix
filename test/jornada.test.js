@@ -92,3 +92,14 @@ test('os 10 casos de falha do laboratório', async () => {
   const p = await novaConta(L.rede), r = await rodarFalhas({ rede: L.rede, chaves, conta: p.conta, nomeRede: 'local' })
   assert.deepEqual(r.casos.filter(c => !c.ok), []); assert.equal(r.total, 10)
 })
+
+test('trocar de celular pelo site e cancelar uma troca indevida', async () => {
+  const { url } = await subir(), p = await abrirConta(url), novo = celular()
+  const confirmar = async i => { const { frase } = await pedir(`${url}/api/troca?conta=${p.conta}&credencial=${novo.credencial}&x=${novo.x}&y=${novo.y}`); return pedir(url + '/api/troca/confirmar', { conta: p.conta, i, credencial: novo.credencial, x: String(novo.x), y: String(novo.y), assinatura: await p.guardioes[i].signMessage({ message: frase }) }) }
+  await confirmar(0); assert.equal((await confirmar(1)).recuperacao.votos, 2)
+  const d = await pedir(`${url}/api/troca/cancelar?conta=${p.conta}`), a = p.celular.assinar(desafioLocal(L.rede, p.conta, BigInt(d.nonce), BigInt(d.prazo), d.frase))
+  assert.equal((await pedir(url + '/api/troca/cancelar', { conta: p.conta, prazo: d.prazo, assinatura: { ...a, challengeIndex: Number(a.challengeIndex), typeIndex: Number(a.typeIndex) } })).recuperacao, null)
+  await confirmar(1); await confirmar(2); await L.avancar(20)
+  assert.equal((await pedir(url + '/api/troca/concluir', { conta: p.conta })).conta, p.conta)
+  assert.equal((await pedir(`${url}/api/conta?credencial=${novo.credencial}`)).conta, p.conta)
+})

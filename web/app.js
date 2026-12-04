@@ -12,7 +12,7 @@ const I = {
 const ico = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
 const dec = c => (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-const reais = c => 'R$ ' + dec(c)
+const reais = c => 'R$\u00a0' + dec(c)
 const cotas = c => { const n = (c / 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 }); return `${n} ${c === 100 ? 'cota' : 'cotas'}` }
 const dorme = ms => new Promise(r => setTimeout(r, ms))
 
@@ -56,7 +56,7 @@ const iniciarTempo = () => { marca = { inicio: performance.now(), etapas: [] } }
 let contaPronta = null
 async function entrada() {
   const bio = await temBiometria()
-  tela(`<div class="marca">Horizonte</div>
+  tela(`<div class="capa"><div class="marca">Horizonte</div><svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="200" cy="130" r="92"/></svg></div>
     <h1>Do Pix à sua cota em menos de um minuto.</h1><p>Entre, pague e pronto. Sem senha para decorar.</p>
     <div class="base">
       ${bio ? `<button class="botao" id="bio">${ico('digital')} Entrar com biometria</button><button class="botao claro" id="teste">Testar sem biometria</button>` : '<button class="botao" id="teste">Entrar</button>'}
@@ -91,12 +91,14 @@ async function inicio() {
   tela(`<div class="cabeca"><div class="linha"><span class="foto">${ico('pessoa')}</span><button class="olho" id="olho" aria-label="${S.oculto ? 'Mostrar' : 'Esconder'} valores" aria-pressed="${S.oculto}">${ico('olho')}</button></div><h2>Olá!</h2></div>
     <div class="saldo"><h1 class="pequeno suave">Minhas cotas</h1><div class="valor">${d ? v(reais(d.centavos)) : '…'}</div><p class="suave">${d ? v(cotas(d.cotas)) : 'Carregando'}</p></div>
     <nav class="atalhos"><button class="atalho" id="comprar"><span>${ico('mais')}</span>Comprar</button><button class="atalho" id="resgatar"><span>${ico('sair')}</span>Resgatar</button><button class="atalho" id="celular"><span>${ico('chave')}</span>Perdi o celular</button><a class="atalho" href="/provas"><span>${ico('prova')}</span>Provas</a></nav>
+    ${d?.recuperacao ? '<div class="alerta"><strong>Pediram para trocar o celular da sua conta.</strong><p>Se não foi você, cancele agora.</p><button class="botao" id="cancelar">Cancelar a troca</button></div>' : ''}
     <div class="faixa"><h2>Histórico</h2>${S.historico.length ? `<ul class="lista">${S.historico.map(h => `<li><span class="bola">${ico(h.tipo === 'compra' ? 'mais' : 'sair')}</span><span class="meio"><strong>${h.tipo === 'compra' ? 'Compra' : 'Resgate'}</strong><span class="suave pequeno">${cotas(h.cotas)} · ${new Date(h.quando).toLocaleDateString('pt-BR')}</span></span><b>${v(reais(h.centavos))}</b></li>`).join('')}</ul>` : '<p class="suave">Suas compras aparecem aqui.</p>'}</div>
     <p class="suave pequeno base">Ambiente de teste. Nenhum dinheiro é real.</p>`)
   ao('#olho', () => { S.oculto = !S.oculto; salvar(); inicio() })
   ao('#comprar', () => { iniciarTempo(); valor() })
   ao('#resgatar', () => S.dados?.cotas ? resgatar() : recado('Você ainda não tem cotas para resgatar.'))
   ao('#celular', perdi)
+  ao('#cancelar', ev => cancelarTroca(ev.currentTarget))
   if (!d) try { S.dados = await api('/api/conta?conta=' + S.conta); if (no('.saldo')) inicio() } catch (e) { recado(e.message) }
 }
 const atualizar = async () => { S.dados = await api('/api/conta?conta=' + S.conta).catch(() => null) }
@@ -211,16 +213,24 @@ function perdi() {
     confirmacoes(novo, (await api('/api/troca?' + q)).frase)
   }))
 }
+const cancelarTroca = b => ocupado(b, 'Cancelando…', async () => {
+  const p = await api('/api/troca/cancelar?conta=' + S.conta), assinatura = await autorizar(S.acesso, { ...p, conta: S.conta })
+  S.dados = await api('/api/troca/cancelar', { conta: S.conta, prazo: p.prazo, assinatura })
+  tela(`<div class="selo">${ico('ok')}</div><h1>Troca cancelada</h1><p class="suave">Seu celular continua sendo o único que autoriza.</p><div class="base"><button class="botao" id="ok">Voltar ao início</button></div>`); ao('#ok', inicio)
+})
 function confirmacoes(novo, frase) {
   let votos = 0
-  tela(`<h1>Peça duas confirmações</h1><p class="suave">Toque em duas pessoas para confirmar no lugar delas.</p><div class="base" id="gente">${S.pessoas.map((p, i) => `<button class="botao claro" data-i="${i}">${esc(p.nome)}</button>`).join('')}</div><p class="aviso suave" id="nota"></p>`)
+  tela(`<h1>Peça duas confirmações</h1><p class="suave">Toque em duas pessoas para confirmar no lugar delas.</p><div class="base" id="gente">${S.pessoas.map((p, i) => `<button class="botao claro" data-i="${i}">${esc(p.nome)}</button>`).join('')}</div><p class="aviso suave" id="nota"></p><div class="base"><button class="botao claro" id="cancelar" hidden>Não fui eu. Cancelar a troca</button></div>`)
   no('#gente').style.marginTop = '0'
   app.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => ocupado(b, 'Confirmando…', async () => {
     const i = Number(b.dataset.i), assinatura = await privateKeyToAccount(S.pessoas[i].chave).signMessage({ message: frase })
     const d = await api('/api/troca/confirmar', { conta: S.conta, i, credencial: novo.credencial, x: novo.x, y: novo.y, assinatura })
     b.textContent = S.pessoas[i].nome + ' confirmou'; if (++votos < 2) return
     app.querySelectorAll('[data-i]').forEach(x => { x.disabled = true })
-    for (let s = (d.recuperacao?.faltam ?? 15) + 2; s > 0; s--) { no('#nota').textContent = `Liberando em ${s} segundos. Essa espera existe para você poder cancelar uma troca que não pediu. Fora do teste, seriam 2 dias.`; await dorme(1000) }
+    const c = no('#cancelar'); c.hidden = false; let parou = false
+    c.addEventListener('click', () => { parou = true; cancelarTroca(c) })
+    for (let s = (d.recuperacao?.faltam ?? 15) + 2; s > 0; s--) { if (parou) return; no('#nota').textContent = `Liberando em ${s} segundos. Essa espera existe para você poder cancelar uma troca que não pediu. Fora do teste, seriam 2 dias.`; await dorme(1000) }
+    if (parou) return; c.hidden = true
     for (let t = 0; ; t++) { try { S.dados = await api('/api/troca/concluir', { conta: S.conta }); break } catch (e) { if (t === 3) throw e; await dorme(2000) } }
     S.acesso = novo; salvar()
     tela(`<div class="selo">${ico('ok')}</div><h1>Celular novo pronto</h1><p class="suave">Suas ${cotas(S.dados.cotas)} continuam com você. O celular antigo não autoriza mais nada.</p><div class="base"><button class="botao" id="ok">Voltar ao início</button></div>`); ao('#ok', inicio)

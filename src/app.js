@@ -97,6 +97,11 @@ export function criarApp({ rede, chaves, nomeRede, urlBase }) {
       await rede.enviar('operador', 'Conta', c, 'aprovarRecuperacao', [Number(inteiro(i, 0, 2)), h32(credencial), coord(x), coord(y), s])
       return estado(c)
     },
+    'GET /api/troca/cancelar': async (_, q) => {
+      const conta = await contaReal(q.get('conta')), [frase, nonce, bloco] = await Promise.all([rede.ler('Conta', conta, 'fraseCancelar'), rede.ler('Conta', conta, 'nonce'), rede.leitura.getBlock()])
+      return { frase, nonce: String(nonce), prazo: String(bloco.timestamp + 300n), rede: rede.info.id }
+    },
+    'POST /api/troca/cancelar': async ({ conta, prazo, assinatura: a }) => { const c = await contaReal(conta); await rede.enviar('operador', 'Conta', c, 'cancelarRecuperacao', [coord(prazo), assinatura(a)]); return estado(c) },
     'POST /api/troca/concluir': async ({ conta }) => { const c = await contaReal(conta); await rede.enviar('operador', 'Conta', c, 'concluirRecuperacao', []); return estado(c) },
 
     'POST /api/laboratorio': async () => {

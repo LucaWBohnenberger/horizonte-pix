@@ -17,7 +17,7 @@ export function criarCustodia({ rede }) {
     const pedidos = parseEventLogs({ abi: abi.FundoHorizonte, logs: recibo.logs.filter(l => igual(l.address, fundo)), eventName: 'ResgatePedido' })
     if (recibo.status !== 'success' || pedidos.length !== 1) throw new Recusa(422, 'sem_pedido', 'Essa transação não contém um pedido de resgate válido.')
     const p = pedidos[0].args
-    const conferencias = [{ o_que: 'O pedido veio do contrato oficial', ok: true, prova: `Pedido nº ${p.id}` }]
+    const conferencias = [{ o_que: 'O pedido está no registro oficial', ok: true, prova: `Pedido nº ${p.id}` }]
     const conferir = (o_que, ok, prova) => conferencias.push({ o_que, ok: Boolean(ok), prova })
 
     const [criada, elegivel, preco, r, cofre] = await Promise.all([

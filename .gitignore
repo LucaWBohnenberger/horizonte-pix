@@ -7,3 +7,4 @@ artifacts/
 video/quadros/
 public/app.js
 public/provas.js
+.claude/

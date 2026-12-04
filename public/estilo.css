@@ -9,6 +9,7 @@ a { color:inherit }
 .tela { flex:1; display:flex; flex-direction:column; padding:24px; animation:surgir .22s ease-out }
 @keyframes surgir { from { opacity:0; transform:translateY(8px) } }
 h1 { font-size:30px; line-height:1.15; letter-spacing:-.02em; font-weight:700; text-wrap:balance; outline:none }
+h1 + p { margin-top:8px }
 h2 { font-size:19px; font-weight:650 }
 .suave { color:var(--cinza) }
 .pequeno { font-size:14.5px }
@@ -24,13 +25,11 @@ h2 { font-size:19px; font-weight:650 }
 svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none }
 
 /* entrada */
-.entrada { background:var(--laranja) }
-.entrada .marca { font-weight:800; font-size:20px; letter-spacing:-.02em }
-.entrada h1 { font-size:44px; line-height:1.02; letter-spacing:-.035em; margin:auto 0 14px }
-.entrada p { font-size:18px; max-width:22em }
-.entrada .botao { background:var(--preto); color:var(--branco) }
-.entrada .botao.claro { background:#ffffff; color:var(--preto) }
-.entrada .pequeno { text-align:center }
+.capa { background:var(--laranja); margin:-24px -24px 0; padding:24px 24px 0; flex:1 1 220px; min-height:170px; max-height:400px; display:flex; flex-direction:column; overflow:hidden }
+.capa .marca { font-weight:800; font-size:21px; letter-spacing:-.02em }
+.capa svg { width:100%; height:auto; margin-top:auto; stroke:none; fill:var(--branco); display:block }
+.entrada h1 { font-size:38px; line-height:1.05; letter-spacing:-.03em; margin:30px 0 10px }
+.entrada .pequeno { text-align:center } .entrada #volta { min-height:44px; text-decoration:underline; text-underline-offset:4px }
 
 /* início */
 .cabeca { background:var(--laranja); margin:-24px -24px 0; padding:24px 24px 26px }
@@ -39,7 +38,7 @@ svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.9;
 .olho { border:0; background:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; cursor:pointer }
 .saldo { padding:24px 0 4px }
 .saldo .valor { font-size:38px; font-weight:750; letter-spacing:-.03em; line-height:1.2; font-variant-numeric:tabular-nums }
-.atalhos { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:22px 0 }
+.atalhos { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:22px 0; align-items:start }
 .atalho { border:0; background:none; cursor:pointer; padding:0; text-decoration:none; font-size:14.5px; font-weight:600; text-align:center; line-height:1.25 }
 .atalho span { width:66px; height:66px; border-radius:50%; background:var(--fundo); display:grid; place-items:center; margin:0 auto 8px }
 .atalho:first-child span { background:var(--laranja) }
@@ -51,6 +50,9 @@ svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.9;
 .lista .bola { width:44px; height:44px; border-radius:50%; background:var(--fundo); display:grid; place-items:center; flex:none }
 .lista .meio { flex:1; min-width:0 } .lista strong { display:block; font-weight:600 }
 .lista b { font-variant-numeric:tabular-nums; white-space:nowrap }
+
+.alerta { background:var(--laranja-claro); border-radius:18px; padding:18px; margin-bottom:22px } .alerta .botao { margin-top:12px }
+#nota { margin-top:16px }
 
 /* valor */
 .campo { display:flex; align-items:baseline; gap:8px; border-bottom:2px solid var(--laranja); margin:28px 0 12px; font-size:40px; font-weight:700; letter-spacing:-.02em }
